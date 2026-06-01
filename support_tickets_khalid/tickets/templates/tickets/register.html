@@ -1,0 +1,22 @@
+{% extends 'tickets/base.html' %}
+
+{% block content %}
+<h1>Register</h1>
+
+<form method="post" style="max-width: 400px;">
+    {% csrf_token %}
+    
+    {% for field in form %}
+        <div class="form-group">
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.errors %}
+                <div style="color: red;">{{ field.errors }}</div>
+            {% endif %}
+        </div>
+    {% endfor %}
+    
+    <button type="submit" class="btn">Register</button>
+    <p>Already have an account? <a href="/login/">Login here</a></p>
+</form>
+{% endblock %}

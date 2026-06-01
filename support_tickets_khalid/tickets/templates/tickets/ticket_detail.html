@@ -1,0 +1,37 @@
+{% extends 'tickets/base.html' %}
+
+{% block content %}
+<h1>My Support Tickets</h1>
+
+{% if tickets %}
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Category</th>
+                <th>Created</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for ticket in tickets %}
+                <tr>
+                    <td><a href="/ticket/{{ ticket.id }}/">{{ ticket.title }}</a></td>
+                    <td>{{ ticket.get_status_display }}</td>
+                    <td><span class="priority-{{ ticket.priority }}">{{ ticket.get_priority_display }}</span></td>
+                    <td>{{ ticket.category.name|default:"None" }}</td>
+                    <td>{{ ticket.created_at|date:"M d, Y" }}</td>
+                    <td>
+                        <a href="/ticket/{{ ticket.id }}/edit/">Edit</a> |
+                        <a href="/ticket/{{ ticket.id }}/delete/">Delete</a>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No tickets yet. <a href="/ticket/create/">Create your first ticket!</a></p>
+{% endif %}
+{% endblock %}

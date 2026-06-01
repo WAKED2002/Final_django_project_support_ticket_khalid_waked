@@ -1,0 +1,22 @@
+{% extends 'tickets/base.html' %}
+
+{% block content %}
+<h1>Edit Ticket: {{ ticket.title }}</h1>
+
+<form method="post">
+    {% csrf_token %}
+    
+    {% for field in form %}
+        <div class="form-group">
+            {{ field.label_tag }}
+            {{ field }}
+            {% if field.errors %}
+                <div style="color: red;">{{ field.errors }}</div>
+            {% endif %}
+        </div>
+    {% endfor %}
+    
+    <button type="submit" class="btn">Update Ticket</button>
+    <a href="/ticket/{{ ticket.id }}/" class="btn">Cancel</a>
+</form>
+{% endblock %}

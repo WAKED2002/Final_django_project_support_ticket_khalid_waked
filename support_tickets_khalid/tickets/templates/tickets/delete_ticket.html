@@ -1,0 +1,14 @@
+{% extends 'tickets/base.html' %}
+
+{% block content %}
+<h1>Delete Ticket?</h1>
+
+<p>Are you sure you want to delete "<strong>{{ ticket.title }}</strong>"?</p>
+<p>This action cannot be undone.</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-danger">Yes, Delete</button>
+    <a href="/ticket/{{ ticket.id }}/" class="btn">Cancel</a>
+</form>
+{% endblock %}
